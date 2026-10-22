@@ -1,68 +1,111 @@
+import { useState } from "react";
+import "./NavbarCom.css";
+import logo from "../assets/Gemini_Generated_Image_ni490eni490eni49.png";
 
+function Icon({ name, size = 20, strokeWidth = 1.8 }) {
+  const common = {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    "aria-hidden": true,
+  };
 
+  const paths = {
+    phone: <path d="M7.1 3.8 9.4 3a1.5 1.5 0 0 1 1.8.8l1 2.4a1.5 1.5 0 0 1-.4 1.7l-1.3 1.1a14 14 0 0 0 4.5 4.5l1.1-1.3a1.5 1.5 0 0 1 1.7-.4l2.4 1a1.5 1.5 0 0 1 .8 1.8l-.8 2.3a2 2 0 0 1-2 1.4A15.5 15.5 0 0 1 4.6 5.8a2 2 0 0 1 1.4-2Z" />,
+    mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></>,
+    search: <><circle cx="10.8" cy="10.8" r="6.3" /><path d="m15.5 15.5 4.2 4.2" /></>,
+    chevron: <path d="m6 9 6 6 6-6" />,
+    user: <><circle cx="12" cy="8" r="3.2" /><path d="M5.5 20a6.5 6.5 0 0 1 13 0" /></>,
+    heart: <path d="M20.3 8.8c0 4.3-8.3 10-8.3 10s-8.3-5.7-8.3-10a4.3 4.3 0 0 1 8.3-1.5 4.3 4.3 0 0 1 8.3 1.5Z" />,
+    cart: <><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 8H6" /><circle cx="9.5" cy="20" r="1" /><circle cx="17.5" cy="20" r="1" /></>,
+    headset: <><path d="M4 13v-2a8 8 0 0 1 16 0v2" /><rect x="3" y="12" width="4" height="7" rx="2" /><rect x="17" y="12" width="4" height="7" rx="2" /><path d="M17 19a4 4 0 0 1-4 2h-1" /></>,
+    truck: <><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z" /><circle cx="7.5" cy="18" r="1.5" /><circle cx="17.5" cy="18" r="1.5" /></>,
+    gift: <><rect x="3" y="10" width="18" height="11" rx="1" /><path d="M2 7h20v3H2zM12 7v14M12 7H8.5a2.5 2.5 0 1 1 2.5-2.5V7Zm0 0h3.5a2.5 2.5 0 1 0-2.5-2.5V7Z" /></>,
+    menu: <path d="M4 6h16M4 12h16M4 18h16" />,
+  };
 
+  return <svg {...common}>{paths[name]}</svg>;
+}
 
-import {
-  Navbar,
-  NavbarBrand,
-  NavbarCollapse,
-  NavbarLink,
-  NavbarToggle
-} from "flowbite-react"
-import logo from '../assets/Gemini_Generated_Image_ni490eni490eni49.png'
+function ElectroHubLogo() {
+  return (
+    <a className="freshcart-brand" href="#home" aria-label="Electro Hub home">
+      <img className="freshcart-brand__mark" src={logo} alt="" />
+      <span>Electro Hub</span>
+    </a>
+  );
+}
 
-
-const navbarTheme = {
-  link: {
-    base: "block py-2 pl-3 pr-4 md:p-0",
-    active: {
-      on: "bg-transparent text-[#10CDFE] md:bg-transparent md:text-[#10CDFE] dark:text-[#10CDFE]",
-      off: "border-b md:hover:text-[#10CDFE] border-gray-100 text-gray-700 hover:text-[#10CDFE] md:border-0 dark:border-gray-700 dark:text-gray-400 dark:hover:text-[#10CDFE]",
-    },
-  },
-};
-
-
-
-
+const navItems = ["Home", "Shop", "Categories", "Brands"];
 
 export default function NavbarCom() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <Navbar className="![&>div]:flex-nowrap"  theme={navbarTheme}>
-    
-    
-      <NavbarBrand className="w-fit">
-        <img
-          src={logo}
-          className="mr-3 h-12 sm:h-15 "
-          alt="Flowbite React Logo"
-        />
-        <span className="text-[#10CDFE] self-center whitespace-nowrap text-2xl  font-semibold dark:text-white">
-          Electro Hub
-        </span>
-      </NavbarBrand>
-      
-      
-      
-      <form className="max-w-2xl" action="">
+    <header className="freshcart-header">
+      <div className="freshcart-contact">
+        <div className="freshcart-container freshcart-contact__inner">
+          <div className="freshcart-promos">
+            <span><span className="freshcart-promo-icon"><Icon name="truck" size={15} /></span>Free Shipping on Orders 500 EGP</span>
+            <span><span className="freshcart-promo-icon"><Icon name="gift" size={15} /></span>New Arrivals Daily</span>
+          </div>
+          <div className="freshcart-contact__links">
+            <a href="tel:+18001234567"><Icon name="phone" size={15} /> <span>+1 (800) 123-4567</span></a>
+            <span className="freshcart-contact__divider" aria-hidden="true" />
+            <a href="mailto:support@freshcart.com"><Icon name="mail" size={15} /> <span>support@freshcart.com</span></a>
+          </div>
+          <div className="freshcart-auth-links">
+            <a href="#sign-in">Sign In</a>
+            <a href="#log-in">Log In</a>
+          </div>
+        </div>
+      </div>
 
-      <input type="text" className="w-full px-5 py-3 pr-12 rounded-full border border-gray-200 bg-gray-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all text-sm" />
-      </form>
+      <div className="freshcart-main-row">
+        <div className="freshcart-container freshcart-main-row__inner">
+          <ElectroHubLogo />
 
+          <form className="freshcart-search" role="search" onSubmit={(event) => event.preventDefault()}>
+            <input type="search" placeholder="Search for products, brands and more..." aria-label="Search for products, brands and more" />
+            <button type="submit" aria-label="Search"><Icon name="search" size={19} strokeWidth={2.1} /></button>
+          </form>
 
+          <button
+            className="freshcart-menu-toggle"
+            type="button"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <Icon name="menu" size={24} />
+          </button>
 
-      <NavbarToggle />
-      <NavbarCollapse>
-        <NavbarLink  className="text-lg" href="#" active>
-          Home
-        </NavbarLink>
-        <NavbarLink className="text-lg"  href="#">
-          About
-        </NavbarLink>
-        <NavbarLink className="text-lg" href="#">Services</NavbarLink>
-        <NavbarLink className="text-lg" href="#">Pricing</NavbarLink>
-        <NavbarLink className="text-lg" href="#">Contact</NavbarLink>
-      </NavbarCollapse>
-    </Navbar>
-  )
+          <nav className={`freshcart-nav${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
+            {navItems.map((item, index) => (
+              <a className={`freshcart-nav__link${index === 0 ? " is-active" : ""}`} href={`#${item.toLowerCase()}`} key={item}>
+                {item}
+                {item === "Categories" && <Icon name="chevron" size={15} />}
+              </a>
+            ))}
+          </nav>
+
+          <a className="freshcart-support" href="#support">
+            <span className="freshcart-support__icon"><Icon name="headset" size={18} strokeWidth={2} /></span>
+            <span><strong>Support</strong><small>24/7 Help</small></span>
+          </a>
+
+          <div className="freshcart-actions" aria-label="Account actions">
+            <a href="#account" aria-label="My account"><Icon name="user" /></a>
+            <a href="#wishlist" aria-label="Wishlist"><Icon name="heart" /></a>
+            <a href="#cart" aria-label="Shopping cart" className="freshcart-cart"><Icon name="cart" /><span>0</span></a>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
 }
