@@ -4,7 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node --env-file-if-exists=.env server/dev.js",
+    "api": "node --env-file-if-exists=.env server/index.js",
+    "catalog:generate": "node server/generate-catalog.js",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"

@@ -208,6 +208,8 @@
   transition: color .18s ease;
 }
 
+.freshcart-nav__mobile { display: none; }
+
 .freshcart-nav__link:hover,
 .freshcart-nav__link.is-active {
   color: #17365d;
@@ -383,6 +385,8 @@
     min-height: 44px;
     border-bottom: 1px solid #f0f2f3;
   }
+
+  .freshcart-nav__mobile { display: flex; }
 
   .freshcart-support,
   .freshcart-actions {

@@ -32,18 +32,18 @@ function Icon({ name, size = 20, strokeWidth = 1.8 }) {
   return <svg {...common}>{paths[name]}</svg>;
 }
 
-function ElectroHubLogo() {
+function ElectroHubLogo({ navigate }) {
   return (
-    <a className="freshcart-brand" href="#home" aria-label="Electro Hub home">
+    <a className="freshcart-brand" href="/" onClick={(event) => { event.preventDefault(); navigate('/') }} aria-label="Electro Hub home">
       <img className="freshcart-brand__mark" src={logo} alt="" />
       <span>Electro Hub</span>
     </a>
   );
 }
 
-const navItems = ["Home", "Shop", "Categories", "Brands"];
+const navItems = [["Home", "/"], ["Shop", "/shop"], ["Categories", "/categories"], ["Brands", "/brands"]];
 
-export default function NavbarCom() {
+export default function NavbarCom({ navigate = () => {}, path = '/', cart = [], wishlist = [], user, signOut = () => {} }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -60,18 +60,17 @@ export default function NavbarCom() {
             <a href="mailto:support@freshcart.com"><Icon name="mail" size={15} /> <span>support@freshcart.com</span></a>
           </div>
           <div className="freshcart-auth-links">
-            <a href="#sign-in">Sign In</a>
-            <a href="#log-in">Log In</a>
+            {user ? <><a href={user.role === 'admin' ? '/admin' : '/dashboard'} onClick={(event) => { event.preventDefault(); navigate(user.role === 'admin' ? '/admin' : '/dashboard') }}>{user.name}</a><button type="button" onClick={signOut}>Sign out</button></> : <><a href="/sign-in" onClick={(event) => { event.preventDefault(); navigate('/sign-in') }}>Create account</a><a href="/log-in" onClick={(event) => { event.preventDefault(); navigate('/log-in') }}>Log In</a></>}
           </div>
         </div>
       </div>
 
       <div className="freshcart-main-row">
         <div className="freshcart-container freshcart-main-row__inner">
-          <ElectroHubLogo />
+          <ElectroHubLogo navigate={navigate} />
 
-          <form className="freshcart-search" role="search" onSubmit={(event) => event.preventDefault()}>
-            <input type="search" placeholder="Search for products, brands and more..." aria-label="Search for products, brands and more" />
+          <form className="freshcart-search" role="search" onSubmit={(event) => { event.preventDefault(); const query = event.currentTarget.elements.q.value; navigate(`/shop${query ? `?q=${encodeURIComponent(query)}` : ''}`) }}>
+            <input name="q" type="search" placeholder="Search for products, brands and more..." aria-label="Search for products, brands and more" />
             <button type="submit" aria-label="Search"><Icon name="search" size={19} strokeWidth={2.1} /></button>
           </form>
 
@@ -86,23 +85,26 @@ export default function NavbarCom() {
           </button>
 
           <nav className={`freshcart-nav${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
-            {navItems.map((item, index) => (
-              <a className={`freshcart-nav__link${index === 0 ? " is-active" : ""}`} href={`#${item.toLowerCase()}`} key={item}>
+            {navItems.map(([item, href]) => (
+              <a className={`freshcart-nav__link${path === href || (href !== '/' && path.startsWith(href)) ? " is-active" : ""}`} href={href} onClick={(event) => { event.preventDefault(); navigate(href); setMenuOpen(false) }} key={item}>
                 {item}
                 {item === "Categories" && <Icon name="chevron" size={15} />}
               </a>
             ))}
+            <a className="freshcart-nav__link freshcart-nav__mobile" href={user ? (user.role === 'admin' ? '/admin' : '/dashboard') : '/account'} onClick={(event) => { event.preventDefault(); navigate(user ? (user.role === 'admin' ? '/admin' : '/dashboard') : '/account'); setMenuOpen(false) }}>My account</a>
+            <a className="freshcart-nav__link freshcart-nav__mobile" href="/wishlist" onClick={(event) => { event.preventDefault(); navigate('/wishlist'); setMenuOpen(false) }}>Wishlist ({wishlist.length})</a>
+            <a className="freshcart-nav__link freshcart-nav__mobile" href="/cart" onClick={(event) => { event.preventDefault(); navigate('/cart'); setMenuOpen(false) }}>Cart ({cart.reduce((sum, item) => sum + item.quantity, 0)})</a>
           </nav>
 
-          <a className="freshcart-support" href="#support">
+          <a className="freshcart-support" href="/support" onClick={(event) => { event.preventDefault(); navigate('/support') }}>
             <span className="freshcart-support__icon"><Icon name="headset" size={18} strokeWidth={2} /></span>
             <span><strong>Support</strong><small>24/7 Help</small></span>
           </a>
 
           <div className="freshcart-actions" aria-label="Account actions">
-            <a href="#account" aria-label="My account"><Icon name="user" /></a>
-            <a href="#wishlist" aria-label="Wishlist"><Icon name="heart" /></a>
-            <a href="#cart" aria-label="Shopping cart" className="freshcart-cart"><Icon name="cart" /><span>0</span></a>
+            <a href={user ? (user.role === 'admin' ? '/admin' : '/dashboard') : '/account'} onClick={(event) => { event.preventDefault(); navigate(user ? (user.role === 'admin' ? '/admin' : '/dashboard') : '/account') }} aria-label="My account"><Icon name="user" /></a>
+            <a href="/wishlist" onClick={(event) => { event.preventDefault(); navigate('/wishlist') }} aria-label="Wishlist"><Icon name="heart" /><span className="nav-count">{wishlist.length}</span></a>
+            <a href="/cart" onClick={(event) => { event.preventDefault(); navigate('/cart') }} aria-label="Shopping cart" className="freshcart-cart"><Icon name="cart" /><span>{cart.reduce((sum, item) => sum + item.quantity, 0)}</span></a>
           </div>
         </div>
       </div>

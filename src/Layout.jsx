@@ -1,11 +1,11 @@
-import React from 'react'
 import NavbarCom from './components/NavbarCom'
 import Home from './pages/Home'
-export default function Layout() {
-  return (
-    <div>
-        <NavbarCom/>
-        <Home />
-    </div>
-  )
+import StorePages from './pages/StorePages'
+import Chatbot from './components/Chatbot'
+import './pages/StorePages.css'
+
+export default function Layout({ path, navigate, user, products, categories, cart, wishlist, updateCart, updateWishlist, authenticate, signOut, placeOrder, notice, clearNotice }) {
+  const route = path.split('?')[0]
+  const props = { path: route, navigate, user, products, categories, cart, wishlist, updateCart, updateWishlist, authenticate, signOut, placeOrder }
+  return <div className="app-shell"><NavbarCom {...props} /><Chatbot user={user} navigate={navigate} />{notice && <div className="app-notice" role="status"><span>{notice}</span><button aria-label="Dismiss message" onClick={clearNotice}>×</button></div>}{route === '/' ? <Home {...props} /> : <StorePages key={path} {...props} />}<footer className="site-footer"><div className="footer-main"><div className="footer-brand"><a href="/" onClick={(event) => { event.preventDefault(); navigate('/') }}>Electro Hub<span>✳</span></a><p>Good technology, chosen with care. Find the devices that make everyday a little better.</p><div className="footer-socials"><span>Instagram</span><span>Facebook</span><span>YouTube</span></div></div><div className="footer-links"><strong>Discover</strong><a href="/shop" onClick={(event) => { event.preventDefault(); navigate('/shop') }}>Shop all</a><a href="/categories" onClick={(event) => { event.preventDefault(); navigate('/categories') }}>Categories</a><a href="/brands" onClick={(event) => { event.preventDefault(); navigate('/brands') }}>Our brands</a></div><div className="footer-links"><strong>Here to help</strong><a href="/support" onClick={(event) => { event.preventDefault(); navigate('/support') }}>Contact us</a><a href="/support" onClick={(event) => { event.preventDefault(); navigate('/support') }}>Delivery & returns</a><a href="/account" onClick={(event) => { event.preventDefault(); navigate('/account') }}>My account</a></div><div className="footer-newsletter"><strong>A little good news.</strong><p>Get new arrivals and thoughtful picks in your inbox.</p><form onSubmit={(event) => { event.preventDefault(); event.currentTarget.reset(); event.currentTarget.dataset.sent = 'true' }}><input type="email" required placeholder="Your email address" aria-label="Your email address" /><button aria-label="Subscribe">→</button><span className="newsletter-success">You’re on the list. Thank you!</span></form></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Electro Hub. All rights reserved.</span><span>Product photos: <a href="https://amazon-berkeley-objects.s3.amazonaws.com/index.html" target="_blank" rel="noreferrer">Amazon Berkeley Objects</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></span><span>Sample EGP pricing, ratings and stock generated for this demo</span></div></footer></div>
 }
